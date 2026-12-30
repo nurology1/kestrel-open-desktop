@@ -182,9 +182,9 @@ function Index() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg" className="rounded-full px-6">
-                <a href="#download">
+                <Link to="/releases/latest">
                   <Download /> Download the preview
-                </a>
+                </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-full px-6">
                 <a href="#ideas">
