@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowDown,
   BookOpen,
@@ -9,7 +9,6 @@ import {
   MessagesSquare,
   MousePointerClick,
   PanelTop,
-  Radio,
   TerminalSquare,
 } from "lucide-react";
 
@@ -105,12 +104,6 @@ const community = [
     body: "Longer questions, design proposals and show-and-tell. Searchable, so answers stay found.",
     action: "Open the forum",
   },
-  {
-    icon: Radio,
-    title: "Chat",
-    body: "Quick help and build-day chatter with contributors across time zones.",
-    action: "Join the chat",
-  },
 ];
 
 const questions = [
@@ -158,6 +151,12 @@ function Index() {
                 {item.label}
               </a>
             ))}
+            <Link
+              to="/releases/latest"
+              className="text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Releases
+            </Link>
           </nav>
           <Button asChild size="sm" className="rounded-full px-4">
             <a href="#download">
@@ -256,6 +255,14 @@ function Index() {
                 Preview builds are for the curious. Keep a backup, expect rough edges, and tell us
                 what broke.
               </p>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-medium">
+                <Link to="/releases/latest" className="text-glow underline-offset-4 hover:underline">
+                  What's new in this release →
+                </Link>
+                <Link to="/releases/archive" className="text-glow underline-offset-4 hover:underline">
+                  Older releases →
+                </Link>
+              </div>
             </div>
             <ul className="space-y-4">
               {builds.map(({ name, detail, meta }) => (
@@ -284,7 +291,7 @@ function Index() {
           <h2 className="mt-3 max-w-2xl font-display text-4xl font-medium tracking-tight text-balance md:text-5xl">
             Built in the open, by whoever turns up.
           </h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             {community.map(({ icon: Icon, title, body, action }) => (
               <article key={title} className="flex flex-col rounded-2xl border border-border bg-card p-7">
                 <Icon className="size-6 text-primary" />

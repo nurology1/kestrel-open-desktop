@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Site structure
-- The marketing site is one page in `src/routes/index.tsx` with in-page anchor sections; shared visual pieces live in `src/components/site/`. Why: sections scroll within the page and are not separate destinations.
+- The home page is `src/routes/index.tsx` with in-page anchor sections; release pages are flat routes `src/routes/releases.<name>.tsx` wrapped in `ReleaseShell`, with their content in `src/data/releases.ts`. Shared visual pieces live in `src/components/site/`. Why: release notes are destinations people link to, home sections are not.

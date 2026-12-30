@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ReleasesArchiveRouteImport } from './routes/releases.archive'
+import { Route as ReleasesLatestRouteImport } from './routes/releases.latest'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReleasesArchiveRoute = ReleasesArchiveRouteImport.update({
+  id: '/releases/archive',
+  path: '/releases/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReleasesLatestRoute = ReleasesLatestRouteImport.update({
+  id: '/releases/latest',
+  path: '/releases/latest',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/releases/archive': typeof ReleasesArchiveRoute
+  '/releases/latest': typeof ReleasesLatestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/releases/archive': typeof ReleasesArchiveRoute
+  '/releases/latest': typeof ReleasesLatestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/releases/archive': typeof ReleasesArchiveRoute
+  '/releases/latest': typeof ReleasesLatestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/releases/archive' | '/releases/latest'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/releases/archive' | '/releases/latest'
+  id: '__root__' | '/' | '/releases/archive' | '/releases/latest'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ReleasesArchiveRoute: typeof ReleasesArchiveRoute
+  ReleasesLatestRoute: typeof ReleasesLatestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/releases/archive': {
+      id: '/releases/archive'
+      path: '/releases/archive'
+      fullPath: '/releases/archive'
+      preLoaderRoute: typeof ReleasesArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/releases/latest': {
+      id: '/releases/latest'
+      path: '/releases/latest'
+      fullPath: '/releases/latest'
+      preLoaderRoute: typeof ReleasesLatestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ReleasesArchiveRoute: ReleasesArchiveRoute,
+  ReleasesLatestRoute: ReleasesLatestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
