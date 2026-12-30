@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Site structure
+- The marketing site is one page in `src/routes/index.tsx` with in-page anchor sections; shared visual pieces live in `src/components/site/`. Why: sections scroll within the page and are not separate destinations.
