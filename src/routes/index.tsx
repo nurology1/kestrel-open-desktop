@@ -42,7 +42,7 @@ export const Route = createFileRoute("/")({
 const nav = [
   { href: "#ideas", label: "Ideas" },
   { href: "#progress", label: "Progress" },
-  { href: "#download", label: "Download" },
+  { href: null, label: "Releases" },
   { href: "#community", label: "Community" },
   { href: "#questions", label: "Questions" },
 ];
@@ -142,21 +142,25 @@ function Index() {
             <Logo />
           </a>
           <nav aria-label="Main" className="hidden items-center gap-7 text-sm md:flex">
-            {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {item.label}
-              </a>
-            ))}
-            <Link
-              to="/releases/latest"
-              className="text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Releases
-            </Link>
+            {nav.map((item) =>
+              item.href ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.label}
+                  to="/releases/latest"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
           <Button asChild size="sm" className="rounded-full px-4">
             <a href="#download">
