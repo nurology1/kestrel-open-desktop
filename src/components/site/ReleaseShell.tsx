@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import type { Release } from "@/data/releases";
+import { config, type Release } from "@/config";
 
 import { Logo } from "./Logo";
 
@@ -14,7 +14,7 @@ export function ReleaseShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-background">
       <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3.5">
-          <Link to="/" aria-label="Kestrel OS home">
+          <Link to="/" aria-label={`${config.siteName} home`}>
             <Logo />
           </Link>
           <nav aria-label="Releases" className="flex items-center gap-1 text-sm">

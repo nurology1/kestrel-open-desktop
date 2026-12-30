@@ -21,16 +21,20 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { config } from "@/config";
+import { latestRelease } from "@/data/releases";
+
+const name = config.siteName;
 
 const description =
-  "Kestrel OS is a free, open-source desktop operating system: one menu bar, apps you install by dragging, and updates you can always undo.";
+  `${name} is a free, open-source desktop operating system: one menu bar, apps you install by dragging, and updates you can always undo.`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Kestrel OS — an open desktop that stays out of your way" },
+      { title: `${name} — an open desktop that stays out of your way` },
       { name: "description", content: description },
-      { property: "og:title", content: "Kestrel OS — an open desktop that stays out of your way" },
+      { property: "og:title", content: `${name} — an open desktop that stays out of your way` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -86,11 +90,6 @@ const progress = [
   { state: "Planned", items: ["ARM laptops", "App catalogue", "Guided installer"] },
 ];
 
-const builds = [
-  { name: "Live image", detail: "Try it from a USB stick without touching your disk.", meta: "64-bit PC · 1.4 GB" },
-  { name: "Virtual machine", detail: "A ready-made disk for trying it inside another system.", meta: "QCOW2 · 1.1 GB" },
-];
-
 const community = [
   {
     icon: BookOpen,
@@ -109,7 +108,7 @@ const community = [
 const questions = [
   {
     q: "Can I use it every day yet?",
-    a: "Not yet. Kestrel OS is a preview: it is fine for a spare machine or a virtual one, and it will lose to a mature system on hardware support for a while.",
+    a: `Not yet. ${name} is a preview: it is fine for a spare machine or a virtual one, and it will lose to a mature system on hardware support for a while.`,
   },
   {
     q: "What does it cost?",
@@ -138,7 +137,7 @@ function Index() {
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3.5">
-          <a href="#top" aria-label="Kestrel OS home">
+          <a href="#top" aria-label={`${name} home`}>
             <Logo />
           </a>
           <nav aria-label="Main" className="hidden items-center gap-7 text-sm md:flex">
@@ -174,13 +173,13 @@ function Index() {
         <section className="mx-auto max-w-6xl px-5 pt-16 pb-20 md:pt-24">
           <div className="max-w-3xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-muted-foreground">
-              <span className="size-1.5 rounded-full bg-primary" /> Preview 0.9 “Hover” is out
+              <span className="size-1.5 rounded-full bg-primary" /> Preview {latestRelease.version} “{latestRelease.codename}” is out
             </p>
             <h1 className="mt-6 font-display text-5xl leading-[1.05] font-medium tracking-tight text-balance sm:text-6xl md:text-7xl">
               An open desktop that stays <em className="text-primary">out of your way.</em>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Kestrel OS is a free operating system for people who want their computer calm,
+              {name} is a free operating system for people who want their computer calm,
               predictable and theirs. One menu bar, apps you install by dragging, and updates you
               can always undo.
             </p>
@@ -268,25 +267,27 @@ function Index() {
                 </Link>
               </div>
             </div>
-            <ul className="space-y-4">
-              {builds.map(({ name, detail, meta }) => (
-                <li
-                  key={name}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-5 rounded-2xl border border-ink-soft bg-ink-soft/60 p-6"
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-5 rounded-2xl border border-ink-soft bg-ink-soft/60 p-6">
+              <div className="min-w-0">
+                <h3 className="font-display text-2xl font-medium">
+                  {latestRelease.osName} {latestRelease.version} “{latestRelease.codename}”
+                </h3>
+                <p className="mt-1 text-ink-muted">
+                  Write it to a USB stick and try it without touching your disk.
+                </p>
+                <p className="mt-3 font-mono text-xs text-ink-muted">
+                  ISO · {latestRelease.size} · {latestRelease.date}
+                </p>
+              </div>
+              <Button asChild size="icon" className="size-12 shrink-0 rounded-full">
+                <a
+                  href={latestRelease.downloadUrl}
+                  aria-label={`Download ${latestRelease.osName} ${latestRelease.version}`}
                 >
-                  <div className="min-w-0">
-                    <h3 className="font-display text-2xl font-medium">{name}</h3>
-                    <p className="mt-1 text-ink-muted">{detail}</p>
-                    <p className="mt-3 font-mono text-xs text-ink-muted">{meta}</p>
-                  </div>
-                  <Button asChild size="icon" className="size-12 shrink-0 rounded-full">
-                    <a href="#download" aria-label={`Download the ${name.toLowerCase()}`}>
-                      <Download />
-                    </a>
-                  </Button>
-                </li>
-              ))}
-            </ul>
+                  <Download />
+                </a>
+              </Button>
+            </div>
           </div>
         </section>
 

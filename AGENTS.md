@@ -30,4 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Site structure
-- The home page is `src/routes/index.tsx` with in-page anchor sections; release pages are flat routes `src/routes/releases.<name>.tsx` wrapped in `ReleaseShell`, with their content in `src/data/releases.ts`. Shared visual pieces live in `src/components/site/`. Why: release notes are destinations people link to, home sections are not.
+- The home page is `src/routes/index.tsx` with in-page anchor sections; release pages are flat routes `src/routes/releases.<name>.tsx` wrapped in `ReleaseShell`. Shared visual pieces live in `src/components/site/`. Why: release notes are destinations people link to, home sections are not.
+- `src/config.ts` is the single source for the site name, logo path and releases (newest first, each with its ISO link); pages never hard-code them, and `src/data/releases.ts` only derives latest/older from it. Why: the owner edits one file.
